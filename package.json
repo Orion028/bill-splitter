@@ -1,0 +1,19 @@
+{
+  "name": "bill-splitter",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently --names api,web --prefix-colors blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace=@bill-splitter/api",
+    "dev:web": "npm run dev --workspace=@bill-splitter/web",
+    "build": "npm run build --workspace=@bill-splitter/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
